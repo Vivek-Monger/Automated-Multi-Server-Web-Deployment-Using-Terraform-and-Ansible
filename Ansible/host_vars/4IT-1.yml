@@ -1,0 +1,6 @@
+site_name: "CloudWave"
+title: "Hosted by 4IT-1"
+theme_color_start: "#1e3c72"
+theme_color_end: "#2a5298"
+welcome_message: "Empowering scalable and automated infrastructure with Ansible"
+

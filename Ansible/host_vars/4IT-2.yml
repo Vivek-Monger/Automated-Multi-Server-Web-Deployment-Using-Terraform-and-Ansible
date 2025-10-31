@@ -1,0 +1,6 @@
+site_name: "DevOps Infinity"
+title: "Hosted by 4IT-2"
+theme_color_start: "#11998e"
+theme_color_end: "#38ef7d"
+welcome_message: "Automation, Orchestration, and Continuous Delivery in action"
+

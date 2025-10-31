@@ -1,0 +1,30 @@
+{
+  "container_ips": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "4IT-1": "string",
+        "4IT-2": "string"
+      }
+    ],
+    "value": {
+      "4IT-1": "172.25.0.11",
+      "4IT-2": "172.25.0.12"
+    }
+  },
+  "container_ports": {
+    "sensitive": false,
+    "type": [
+      "object",
+      {
+        "4IT-1": "number",
+        "4IT-2": "number"
+      }
+    ],
+    "value": {
+      "4IT-1": 8081,
+      "4IT-2": 8082
+    }
+  }
+}

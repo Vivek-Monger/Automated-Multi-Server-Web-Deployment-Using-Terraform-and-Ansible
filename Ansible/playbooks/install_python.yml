@@ -1,0 +1,11 @@
+---
+- name: Install Python in Docker containers
+  hosts: all
+  connection: docker
+  gather_facts: false
+  tasks:
+    - name: Update apt cache
+      raw: apt-get update -y
+    - name: Install Python 3
+      raw: apt-get install -y python3
+

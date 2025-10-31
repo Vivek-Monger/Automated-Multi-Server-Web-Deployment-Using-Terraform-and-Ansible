@@ -1,0 +1,7 @@
+---
+- name: Restart webserver
+  ansible.builtin.service:
+    name: "{{ web_package }}"
+    state: restarted
+  become: true
+

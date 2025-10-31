@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ site_name }}</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    main h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #ffd369;
+    }
+
+    main p {
+      max-width: 600px;
+      line-height: 1.7;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 2rem;
+      background: #ffd369;
+      color: #1e3c72;
+      padding: 0.8rem 1.6rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .button:hover {
+      background: #fff;
+      transform: translateY(-3px);
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.1);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      main h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌐 Welcome to CloudWave {{ title }}</h1>
+    <p>Empowering scalable and automated infrastructure</p>
+  </header>
+
+  <main>
+    <h2>Automation Simplified with Ansible</h2>
+    <p>
+      CloudWave is a demonstration of how automation can deliver web applications seamlessly
+      across multiple servers using Ansible and Terraform.
+      <br><br>
+      This page was automatically deployed as part of an <strong>Infrastructure as Code</strong> setup —
+      showing how powerful, repeatable, and reliable modern DevOps can be.
+    </p>
+    <a href="https://www.ansible.com/" target="_blank" class="button">Discover Ansible</a>
+  </main>
+
+  <footer>
+    &copy; {{ ansible_date_time.year }} CloudWave Automation. All rights reserved.
+  </footer>
+</body>
+</html>
+

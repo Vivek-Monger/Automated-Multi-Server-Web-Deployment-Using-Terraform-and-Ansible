@@ -1,0 +1,40 @@
+---
+# Tasks for the "webserver" role
+# Works inside Docker containers (connection: docker)
+
+# Step 1 — Make sure apt is available
+- name: Ensure apt-get is available (update)
+  ansible.builtin.shell: apt-get update -y
+  ignore_errors: yes
+
+# Step 2 — Install Python (so Ansible modules can run)
+- name: Install python3 and apt-support packages (first-run)
+  ansible.builtin.shell: |
+    apt-get install -y python3 python3-apt || apt-get install -y python3-minimal
+  register: install_py
+  changed_when: "'already' not in (install_py.stdout + install_py.stderr)"
+
+# Step 3 — Install the webserver package (Nginx or Apache)
+- name: Install web package (nginx or apache)
+  ansible.builtin.apt:
+    name: "{{ web_package }}"
+    state: latest
+    update_cache: yes
+
+# Step 4 — Ensure the web service is started and enabled
+- name: Ensure web service is started and enabled
+  ansible.builtin.service:
+    name: "{{ web_package }}"
+    state: started
+    enabled: true
+
+# Step 5 — Deploy a custom index.html page from template
+- name: Deploy index.html from template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ web_root }}/index.html"
+    owner: www-data
+    group: www-data
+    mode: "0644"
+  notify: Restart webserver
+
